@@ -1,0 +1,17 @@
+test,status
+All ten release reports available,PASS
+All ten release scans completed,PASS
+Scanned activity count,PASS
+Master incident count,PASS
+Unique incident identifiers,PASS
+All incident intervals syntactically valid,PASS
+Original annotation count,PASS
+Verified unique event keys,PASS
+Unresolved annotation count,PASS
+Survival onset registry complete,PASS
+Eligible survival onset candidates,PASS
+Primary candidate employee IDs disjoint,PASS
+Relaxed behavioral employee coverage,PASS
+Behavioral sensitivity count validation,PASS
+External test tuning prohibited,PASS
+Self-supervised training restricted to training data,PASS

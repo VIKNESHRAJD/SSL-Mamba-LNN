@@ -1,0 +1,8 @@
+{
+  "releases": ["r1", "r2", "r3.1", "r3.2", "r4.1", "r4.2", "r5.1", "r5.2", "r6.1", "r6.2"],
+  "provisional_ssl_candidates": ["r1", "r2", "r3.1", "r3.2", "r4.1", "r5.1", "r6.1"],
+  "provisional_supervised": "r4.2",
+  "provisional_validation": "r5.2",
+  "provisional_test": "r6.2",
+  "status": "UNAPPROVED: no training until lineage and overlap review"
+}

@@ -1,0 +1,4 @@
+# Phase 1 only; resolve on each platform and save a platform-specific lock.
+polars>=1.20,<2
+duckdb>=1.2,<2
+pytest>=8,<10

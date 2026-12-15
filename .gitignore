@@ -11,3 +11,16 @@ __pycache__/
 /results/*
 !/results/.gitkeep
 .env
+
+# Phase 2 research privacy
+data/**
+checkpoints/
+manifests/
+release_preparation/
+releases/
+*.parquet
+*.tar.bz2
+*.ipynb
+*.partial
+.env.*
+.ipynb_checkpoints/

@@ -1,0 +1,47 @@
+{
+    "project": "SSL-Mamba-LNN",
+    "development_version": "0.2.0-dev",
+    "schema_version": "1.0",
+    "storage_format": "parquet",
+    "compression": "zstd",
+    "batch_size": 50000,
+    "partition_columns": [
+        "release",
+        "modality"
+    ],
+    "primary_releases": [
+        "r4.2",
+        "r5.2",
+        "r6.2"
+    ],
+    "all_releases": [
+        "r1",
+        "r2",
+        "r3.1",
+        "r3.2",
+        "r4.1",
+        "r4.2",
+        "r5.1",
+        "r5.2",
+        "r6.1",
+        "r6.2"
+    ],
+    "activity_modalities": [
+        "logon",
+        "device",
+        "file",
+        "http",
+        "email"
+    ],
+    "timestamp_format": "%m/%d/%Y %H:%M:%S",
+    "source_timezone": null,
+    "preserve_original_timestamp": true,
+    "preserve_event_identifiers": true,
+    "preserve_modality_specific_fields": true,
+    "invalid_record_policy": "quarantine_or_fail",
+    "missing_field_policy": "null",
+    "missing_modality_policy": "explicit_mask",
+    "include_ground_truth_in_event_table": false,
+    "automatic_event_deduplication": false,
+    "overwrite_original_archives": false
+}

@@ -1,0 +1,62 @@
+{
+  "version": "release-family-policy-v2",
+  "families": {
+    "family_1": [
+      "r1"
+    ],
+    "family_2": [
+      "r2"
+    ],
+    "family_3": [
+      "r3.1",
+      "r3.2"
+    ],
+    "family_4": [
+      "r4.1",
+      "r4.2"
+    ],
+    "family_5": [
+      "r5.1",
+      "r5.2"
+    ],
+    "family_6": [
+      "r6.1",
+      "r6.2"
+    ]
+  },
+  "experiment_A": {
+    "development_releases": [
+      "r4.2",
+      "r5.2"
+    ],
+    "external_test": [
+      "r6.2"
+    ],
+    "excluded_from_training_and_ssl": [
+      "r6.1",
+      "r6.2"
+    ]
+  },
+  "experiment_B": {
+    "candidate_training": [
+      "r4.2"
+    ],
+    "candidate_validation": [
+      "r5.2"
+    ],
+    "external_test": [
+      "r6.2"
+    ],
+    "excluded_from_training_and_ssl": [
+      "r5.1",
+      "r5.2",
+      "r6.1",
+      "r6.2"
+    ]
+  },
+  "supplementary_training_releases": [],
+  "supplementary_release_admission": "Requires explicit overlap and leakage review",
+  "automatic_mixing_of_all_releases": false,
+  "partition_manifest_frozen": false,
+  "partition_finalisation_phase": 4
+}

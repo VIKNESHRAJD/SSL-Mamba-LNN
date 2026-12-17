@@ -1,0 +1,23 @@
+{
+  "version": "54E-email-v1",
+  "affected_releases": [
+    "r2",
+    "r3.1",
+    "r3.2"
+  ],
+  "identity_scope": "release-qualified",
+  "matching_field": "sender address",
+  "address_normalization": "Trim whitespace and casefold",
+  "matching_method": "exact single-address match",
+  "snapshot_policy": "Immediately preceding calendar month",
+  "historical_ownership_conflict_check": true,
+  "historical_effective_dates_verified": false,
+  "future_snapshot_matching": false,
+  "recipient_based_attribution": false,
+  "content_based_attribution": false,
+  "fuzzy_matching": false,
+  "candidate_is_confirmed_actor": false,
+  "candidate_automatically_training_eligible": false,
+  "preserve_original_activity_files": true,
+  "promote_ground_truth_automatically": false
+}

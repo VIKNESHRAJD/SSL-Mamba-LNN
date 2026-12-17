@@ -1,0 +1,100 @@
+{
+  "version": "54I-imbalance-v1",
+  "methodology_version": "2.0",
+  "primary_task": "Future insider threat forecasting",
+  "auxiliary_task": "Current activity classification",
+  "forecast_horizons_days": [
+    1,
+    7,
+    30
+  ],
+  "classification_loss": {
+    "proposed": "Class-Balanced Focal Loss",
+    "comparison_losses": [
+      "Binary Cross Entropy",
+      "Weighted Binary Cross Entropy",
+      "Focal Loss",
+      "Class-Balanced Focal Loss"
+    ],
+    "candidate_beta": [
+      0.9,
+      0.99,
+      0.999,
+      0.9999
+    ],
+    "candidate_gamma": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "class_counts_source": "Valid training labels only",
+    "final_beta": null,
+    "final_gamma": null,
+    "final_class_weights": null
+  },
+  "survival_loss": {
+    "proposed": "Weighted Discrete-Time Survival Loss",
+    "baseline": "Standard Discrete-Time Survival NLL",
+    "right_censoring_supported": true,
+    "at_risk_mask_required": true,
+    "exclude_post_onset_intervals": true,
+    "weights_source": "Training at-risk intervals only",
+    "final_event_weight": null,
+    "final_event_free_weight": null
+  },
+  "multitask": {
+    "survival_is_primary": true,
+    "classification_is_auxiliary": true,
+    "separate_task_masks": true,
+    "final_auxiliary_loss_weight": null
+  },
+  "sampling": {
+    "preserve_original_temporal_sequences": true,
+    "allow_smote_on_temporal_sequences": false,
+    "allow_smoteenn_on_temporal_sequences": false,
+    "allow_adasyn_on_temporal_sequences": false,
+    "employee_aware_sampling_optional": true,
+    "sampling_applied": false
+  },
+  "calibration": {
+    "required_after_weighted_training": true,
+    "separate_calibration_partition": true,
+    "natural_class_prevalence": true,
+    "survival_calibration_censoring_aware": true,
+    "preserve_monotonic_cumulative_risk": true,
+    "fit_on_test_data": false
+  },
+  "decision_policy": {
+    "risk_categories": [
+      "Low Risk",
+      "Warning",
+      "High Risk"
+    ],
+    "threshold_optimisation": "Cost-sensitive validation",
+    "threshold_warning": null,
+    "threshold_high": null
+  },
+  "evaluation": {
+    "accuracy_as_primary_metric": false,
+    "classification_metrics": [
+      "PR-AUC",
+      "F1-score",
+      "Precision",
+      "Recall",
+      "AUROC",
+      "Brier Score"
+    ],
+    "survival_metrics": [
+      "Time-dependent AUC",
+      "IPCW Brier Score",
+      "C-index",
+      "Early Warning Lead Time",
+      "Alert Burden",
+      "Incident Coverage"
+    ]
+  },
+  "global_dataset_weights_used_for_training": false,
+  "training_weights_calculated": false,
+  "model_training_completed": false
+}

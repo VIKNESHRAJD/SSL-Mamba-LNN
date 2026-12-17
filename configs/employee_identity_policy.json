@@ -1,0 +1,14 @@
+{
+  "version": "54D-identity-v1",
+  "employee_key_format": "release::canonical_user_id",
+  "cross_release_identity_merging": false,
+  "exact_ldap_matching": true,
+  "supported_r1_http_alias_rule": true,
+  "automatic_fuzzy_matching": false,
+  "automatic_case_based_matching": false,
+  "preserve_recorded_account": true,
+  "unresolved_identity_policy": "Preserve unresolved; exclude from attributed employee histories until reviewed",
+  "legacy_email_attribution_completed": false,
+  "raw_identity_features_allowed": false,
+  "historical_role_availability_verified": false
+}

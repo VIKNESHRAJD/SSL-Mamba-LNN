@@ -1,0 +1,52 @@
+{
+  "project": "SSL-Mamba-LNN",
+  "methodology_version": "2.0",
+  "previous_phase": 2,
+  "next_phase": 3,
+  "previous_implementation_version": "0.2.0",
+  "next_target_version": "0.3.0",
+  "next_notebook": "V_SSL_Phase_03.ipynb",
+  "recommended_runtime": "CPU",
+  "required_phase2_checkpoint": "checkpoints/phase2_checkpoint.json",
+  "master_manifest": "manifests/ssl_mamba_lnn_dataset_manifest_v1.json",
+  "master_manifest_sha256": "86d812b5ec4f5f9ddcfcf5b62855bf3f2a58bbf7a8f0f1f7acb548016033af15",
+  "activity_directory": "data/processed/parquet_v1",
+  "ldap_directory": "data/processed/ldap_v1",
+  "employee_registry": "data/processed/identity_v1/canonical_employee_registry.parquet",
+  "account_mapping": "data/processed/identity_v1/activity_account_mapping.parquet",
+  "event_annotations": "data/ground_truth/reconciliation_v2/reconciled_event_annotations.parquet",
+  "incident_registry": "data/ground_truth/reconciliation_v2/reconciled_incident_registry.parquet",
+  "modality_registry": "data/processed/modality_v2/modality_availability_registry.parquet",
+  "primary_releases": [
+    "r4.2",
+    "r5.2",
+    "r6.2"
+  ],
+  "forecast_horizons_days": [
+    1,
+    7,
+    30
+  ],
+  "daily_feature_lookback_days": 30,
+  "session_sequence_length": 64,
+  "repeat_phase1_audit": false,
+  "repeat_phase2_conversion": false,
+  "repeat_full_activity_integrity_scan": false,
+  "verify_saved_manifest_before_use": true,
+  "phase3_objectives": [
+    "Construct employee observation periods",
+    "Reconcile first malicious onset evidence",
+    "Establish censoring boundaries",
+    "Construct current activity labels",
+    "Construct 24-hour forecasting targets",
+    "Construct 7-day forecasting targets",
+    "Construct 30-day forecasting targets",
+    "Construct at-risk and event masks",
+    "Exclude unsupported post-onset observations",
+    "Evaluate forecasting horizon feasibility"
+  ],
+  "unresolved_onset_as_negative_allowed": false,
+  "unverified_legacy_email_training_allowed": false,
+  "final_model_training_allowed": false,
+  "partition_finalisation_phase": 4
+}

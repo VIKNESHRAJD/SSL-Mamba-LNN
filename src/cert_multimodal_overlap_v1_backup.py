@@ -1,0 +1,244 @@
+"""54G: bounded cross-release screening; no labels, raw IDs are audit-only."""
+import json
+import hashlib
+import tempfile
+from pathlib import Path
+from itertools import combinations
+
+VERSION = '54G-overlap-v1'
+PRIMARY = ('r4.2', 'r5.2', 'r6.2')
+MODALITIES = ('device', 'file', 'email', 'http')
+SAMPLE_MODULUS = 256
+POLICY = dict(window_days=7, min_active_days=4, min_events=20,
+              min_active_modalities=2, sample_modulus=SAMPLE_MODULUS,
+              window_anchor='observed account-day; end within last observed activity day',
+              coarse='relative day and four modality counts',
+              fine='coarse plus first and last second of day per modality',
+              sample='hash(event_id) modulo 256 equals zero; same DuckDB version',
+              missing_day='no recorded events; not proven observation coverage')
+
+
+def q(x):
+    return "'" + str(x).replace("'", "''") + "'"
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for b in iter(lambda: f.read(8*1024*1024), b''):
+            h.update(b)
+    return h.hexdigest()
+
+
+def load(path):
+    return json.loads(Path(path).read_text())
+
+
+def save(path, obj):
+    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + '.partial')
+    tmp.write_text(json.dumps(obj, indent=2)); tmp.replace(path)
+
+
+def parquet(path):
+    return f'read_parquet({q(path)}, hive_partitioning=false)'
+
+
+def connect():
+    import duckdb
+    c = duckdb.connect()
+    c.execute("SET threads=2")
+    c.execute("SET memory_limit='2GB'")
+    c.execute("SET preserve_insertion_order=false")
+    scratch = Path('/content/54g_duckdb') if Path('/content').exists() else Path(tempfile.gettempdir())/'54g_duckdb'
+    scratch.mkdir(exist_ok=True)
+    c.execute(f'SET temp_directory={q(scratch)}')
+    return c
+
+
+def copy_query(c, query, out):
+    out = Path(out); out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_suffix('.parquet.partial')
+    if tmp.exists(): tmp.unlink()  # only this stage's own unfinished temporary output
+    c.execute(f'COPY ({query}) TO {q(tmp)} (FORMAT PARQUET, COMPRESSION ZSTD)')
+    out_tmp = parquet(tmp)
+    rows = c.execute(f'SELECT count(*) FROM {out_tmp}').fetchone()[0]
+    tmp.replace(out)
+    return dict(path=str(out), rows=int(rows), bytes=out.stat().st_size, sha256=digest(out))
+
+
+def cache(path, signature):
+    if not Path(path).exists(): return None
+    old = load(path)
+    if old.get('status') != 'PASS' or old.get('signature') != signature: return None
+    for out in old['outputs']:
+        p = Path(out['path'])
+        if not p.is_file() or p.stat().st_size != out['bytes'] or digest(p) != out['sha256']:
+            return None
+    return old
+
+
+def daily_sql(source, modality):
+    return f'''SELECT event_account AS account, CAST(event_time AS DATE) AS day,
+      {q(modality)} AS modality, count(*)::BIGINT AS n,
+      min(event_time) AS first_time, max(event_time) AS last_time
+      FROM {parquet(source)} GROUP BY event_account, CAST(event_time AS DATE)'''
+
+
+def sample_sql(source):
+    return f'''SELECT event_id,event_time,event_account,pc,activity FROM {parquet(source)}
+      WHERE hash(event_id) % {SAMPLE_MODULUS} = 0'''
+
+
+def build_file(project, spec):
+    import duckdb
+    from cert_parquet_convert import output_paths, completed
+    project = Path(project)
+    r, m = spec['release'], spec['modality']
+    if r not in PRIMARY or m not in MODALITIES or spec['legacy_email']:
+        raise ValueError('Outside declared primary modern activity scope')
+    source, source_ck = output_paths(project, spec)
+    if not completed(project, spec, verify_hash=False): raise ValueError('Conversion checkpoint invalid')
+    integrity_path = project/'checkpoints/phase2_integrity'/f'{r}_{m}.json'
+    integ = load(integrity_path); conv = load(source_ck); stat = source.stat()
+    sig = integ['signature']
+    if not (integ['status']=='PASS' and integ['checksum_valid'] and integ['validated_rows']==spec['expected_rows']
+            and sig['output_bytes']==stat.st_size and sig['output_mtime_ns']==stat.st_mtime_ns
+            and sig['conversion_checkpoint_sha256']==digest(source_ck)
+            and sig['expected_sha256']==conv['sha256'] and integ['sha256']==conv['sha256']):
+        raise ValueError(f'Integrity evidence changed: {r}/{m}; review 54B')
+    root = project/'data/processed/multimodal_overlap_v1'
+    ck = project/'checkpoints/phase2_overlap'/f'{r}_{m}.json'
+    signature = dict(version=VERSION, duckdb=duckdb.__version__, policy=POLICY,
+                     source_sha256=conv['sha256'], integrity_sha256=digest(integrity_path), spec=spec)
+    old = cache(ck, signature)
+    if old is not None:
+        print('[REUSED]',r,m,flush=True); return old
+    print('[SCAN]',r,m,'daily aggregates',flush=True)
+    c = connect()
+    try:
+        daily = copy_query(c, daily_sql(source,m), root/f'{r}_{m}_daily.parquet')
+        observed = c.execute(f"SELECT coalesce(sum(n),0) FROM {parquet(daily['path'])}").fetchone()[0]
+        if observed != spec['expected_rows']: raise ValueError('Daily aggregation row coverage mismatch')
+        print('[SCAN]',r,m,'deterministic ID sample',flush=True)
+        sample = copy_query(c, sample_sql(source), root/f'{r}_{m}_sample.parquet')
+    finally: c.close()
+    result = dict(status='PASS',release=r,modality=m,source_rows=int(observed),
+                  daily_rows=daily['rows'],sample_rows=sample['rows'],signature=signature,outputs=[daily,sample])
+    save(ck,result); print('[PASS]',r,m,result['source_rows'],flush=True); return result
+
+
+def profile_sql(daily_paths, mapping, release):
+    union = ' UNION ALL '.join(f'SELECT * FROM {parquet(p)}' for p in daily_paths)
+    fields=[]; counts=[]; fine=[]
+    for m in MODALITIES:
+        fields += [f"coalesce(sum(n) FILTER (WHERE modality={q(m)}),0)::BIGINT AS {m}_n",
+                   f"coalesce(min(first_sec) FILTER (WHERE modality={q(m)}),-1) AS {m}_lo",
+                   f"coalesce(max(last_sec) FILTER (WHERE modality={q(m)}),-1) AS {m}_hi"]
+        counts.append(f'{m}_n'); fine.extend([f'{m}_n',f'{m}_lo',f'{m}_hi'])
+    tokens=lambda cols: 'concat_ws(\',\',' + ','.join(f'CAST({x} AS VARCHAR)' for x in cols)+')'
+    sum_mods = '+'.join(f'CASE WHEN sum(b.{m}_n)>0 THEN 1 ELSE 0 END' for m in MODALITIES)
+    return f'''WITH raw AS ({union}), mapped AS (
+      SELECT m.employee_key, d.day,d.modality,d.n,
+        date_diff('second', CAST(d.day AS TIMESTAMP),d.first_time) AS first_sec,
+        date_diff('second', CAST(d.day AS TIMESTAMP),d.last_time) AS last_sec
+      FROM raw d JOIN {parquet(mapping)} m ON d.account=m.event_account AND m.release={q(release)}
+      WHERE m.employee_key IS NOT NULL
+    ), daily AS (
+      SELECT employee_key,day,{','.join(fields)} FROM mapped GROUP BY employee_key,day
+    ), tokens AS (
+      SELECT *, {tokens(counts)} AS coarse_token,{tokens(fine)} AS fine_token,
+        {'+'.join(counts)} AS day_events FROM daily
+    ), bounds AS (SELECT employee_key,max(day) AS last_day FROM daily GROUP BY employee_key)
+    SELECT a.employee_key,a.day AS anchor_day,count(*)::BIGINT AS active_days,
+      sum(b.day_events)::BIGINT AS total_events,
+      sha256(string_agg(CAST(date_diff('day',a.day,b.day) AS VARCHAR)||':'||b.coarse_token,'|' ORDER BY b.day)) AS coarse_hash,
+      sha256(string_agg(CAST(date_diff('day',a.day,b.day) AS VARCHAR)||':'||b.fine_token,'|' ORDER BY b.day)) AS fine_hash
+    FROM tokens a JOIN bounds z ON a.employee_key=z.employee_key
+    JOIN tokens b ON a.employee_key=b.employee_key AND b.day BETWEEN a.day AND a.day+6
+    WHERE a.day+6 <= z.last_day
+    GROUP BY a.employee_key,a.day HAVING count(*)>=4 AND sum(b.day_events)>=20 AND ({sum_mods})>=2'''
+
+
+def build_profile(project, release, results):
+    import duckdb
+    project=Path(project)
+    results=sorted(results,key=lambda x:x['modality'])
+    if {x['modality'] for x in results}!=set(MODALITIES) or len(results)!=4 or any(x['release']!=release for x in results):
+        raise ValueError('Incomplete modality inputs')
+    mapping=project/'data/processed/identity_v1/activity_account_mapping.parquet'
+    identity=load(project/'checkpoints/phase2_identity_checkpoint.json')
+    if digest(mapping)!=identity['account_mapping_sha256']: raise ValueError('Identity mapping changed')
+    signature=dict(version=VERSION,policy=POLICY,duckdb=duckdb.__version__, mapping_sha256=digest(mapping),
+                   daily_hashes=[x['outputs'][0]['sha256'] for x in results])
+    ck=project/'checkpoints/phase2_overlap'/f'{release}_profile.json'
+    old=cache(ck,signature)
+    if old is not None: print('[REUSED] profile',release,flush=True); return old
+    paths=[x['outputs'][0]['path'] for x in results]
+    union=' UNION ALL '.join(f'SELECT * FROM {parquet(p)}' for p in paths)
+    c=connect()
+    try:
+        if c.execute(f'''SELECT count(*) FROM (SELECT event_account FROM {parquet(mapping)}
+            WHERE release={q(release)} GROUP BY event_account HAVING count(*)>1)''').fetchone()[0]:
+            raise ValueError('Duplicate identity mapping')
+        counts=c.execute(f'''SELECT sum(d.n),coalesce(sum(d.n) FILTER (WHERE m.employee_key IS NOT NULL),0),
+             count(DISTINCT m.employee_key) FROM ({union}) d LEFT JOIN {parquet(mapping)} m
+             ON d.account=m.event_account AND m.release={q(release)}''').fetchone()
+        if counts[0]!=sum(x['source_rows'] for x in results): raise ValueError('Profile coverage mismatch')
+        print('[BUILD] weekly profile',release,flush=True)
+        out=copy_query(c,profile_sql(paths,mapping,release),project/'data/processed/multimodal_overlap_v1'/f'{release}_weekly.parquet')
+        covered=c.execute(f"SELECT count(DISTINCT employee_key) FROM {parquet(out['path'])}").fetchone()[0]
+    finally: c.close()
+    result=dict(status='PASS',release=release,source_rows=int(counts[0]),mapped_rows=int(counts[1]),
+                unresolved_rows=int(counts[0]-counts[1]),mapped_employees=int(counts[2]),
+                eligible_windows=out['rows'],covered_employees=int(covered),signature=signature,outputs=[out])
+    save(ck,result); return result
+
+
+def compare_samples(c, a, b):
+    pa,pb=parquet(a),parquet(b)
+    fields='event_id,event_time,event_account,pc,activity'
+    def shared(cols):
+        return int(c.execute(f'SELECT count(*) FROM (SELECT {cols} FROM {pa} INTERSECT SELECT {cols} FROM {pb})').fetchone()[0])
+    return dict(shared_sampled_event_ids=shared('event_id'),shared_projected_records=shared(fields))
+
+
+def compare_profiles(c,a,b,kind):
+    if kind not in ('coarse','fine'): raise ValueError(kind)
+    col=kind+'_hash'; pa,pb=parquet(a),parquet(b)
+    shared=c.execute(f'SELECT count(*) FROM (SELECT {col} FROM {pa} INTERSECT SELECT {col} FROM {pb})').fetchone()[0]
+    result={'shared_signatures':int(shared)}; flags=[]
+    for side,x,y in [('a',pa,pb),('b',pb,pa)]:
+        matched=f'SELECT x.employee_key FROM {x} x WHERE EXISTS (SELECT 1 FROM {y} y WHERE x.{col}=y.{col})'
+        n,u=c.execute(f'SELECT count(*),count(DISTINCT employee_key) FROM ({matched})').fetchone()
+        result[f'matching_windows_{side}']=int(n); result[f'affected_employees_{side}']=int(u)
+        flags.extend((side,z[0]) for z in c.execute(f'SELECT DISTINCT employee_key FROM ({matched})').fetchall())
+    return result,flags
+
+
+def self_test():
+    """End-to-end small DuckDB/Parquet SQL test; no real dataset access."""
+    with tempfile.TemporaryDirectory() as temp:
+        root=Path(temp); c=connect()
+        try:
+            daily=[]
+            for m in MODALITIES:
+                raw=root/f'{m}_raw.parquet'
+                copy_query(c,"""SELECT 'ID'||CAST(i AS VARCHAR) AS event_id,
+                  TIMESTAMP '2010-01-01 08:00:00'+i*INTERVAL '1 day' AS event_time,
+                  'TEST001' AS event_account,'PC1' AS pc,'action' AS activity
+                  FROM range(8) t(i) CROSS JOIN range(3) repeats(j)""",raw)
+                d=root/f'{m}_daily.parquet'; info=copy_query(c,daily_sql(raw,m),d); assert info['rows']==8
+                assert c.execute(f'SELECT sum(n) FROM {parquet(d)}').fetchone()[0]==24
+                daily.append(d)
+            mapping=root/'mapping.parquet'
+            copy_query(c,"SELECT 'r4.2' AS release,'TEST001' AS event_account,'r4.2::TEST001' AS employee_key",mapping)
+            p=root/'weekly.parquet'; info=copy_query(c,profile_sql(daily,mapping,'r4.2'),p)
+            assert info['rows']==2
+            x,flags=compare_profiles(c,p,p,'fine')
+            assert x['shared_signatures']==1 and x['matching_windows_a']==2 and len(flags)==2
+            s=root/'sample.parquet'; copy_query(c,sample_sql(raw),s)
+            exact=compare_samples(c,raw,raw)
+            assert exact=={'shared_sampled_event_ids':8,'shared_projected_records':8}
+        finally: c.close()
+    return True

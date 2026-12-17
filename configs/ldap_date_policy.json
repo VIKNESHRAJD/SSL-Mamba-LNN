@@ -1,0 +1,21 @@
+{
+  "version": "ldap-date-policy-v1",
+  "source_date_format": "YYYY-MM",
+  "snapshot_precision": "month",
+  "preserve_original_snapshot_month": true,
+  "candidate_availability_rule": "First day of the following month",
+  "effective_date_verified": false,
+  "automatically_use_unverified_dates": false,
+  "allow_future_snapshot_join": false,
+  "allow_backward_fill_from_future": false,
+  "employee_identifier_scope": "release-qualified",
+  "missing_attribute_policy": "Preserve null values",
+  "duplicate_policy": "Preserve and investigate",
+  "research_notes": [
+    "Snapshot month is not a verified employment start date.",
+    "Missing employee snapshots do not automatically establish termination.",
+    "Organisational attributes must be available before the prediction cutoff.",
+    "Employee identifiers must not be direct predictive features.",
+    "Raw email addresses and employee identifiers remain private."
+  ]
+}

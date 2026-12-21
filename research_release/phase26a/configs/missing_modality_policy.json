@@ -1,0 +1,38 @@
+{
+  "version": "54H-modality-v2",
+  "modality_order": [
+    "logon",
+    "device",
+    "file",
+    "http",
+    "email"
+  ],
+  "source_availability_mask": {
+    "1": "Source exists",
+    "0": "Source absent"
+  },
+  "observation_mask": {
+    "1": "Feature observation supported",
+    "0": "Missing or unsupported observation"
+  },
+  "ssl_masking_indicator": {
+    "1": "Observed feature intentionally hidden",
+    "0": "Feature not intentionally hidden"
+  },
+  "sequence_padding_mask": {
+    "1": "Real sequence position",
+    "0": "Artificial padding"
+  },
+  "allow_missing_as_observed_zero": false,
+  "allow_unverified_legacy_email_attribution": false,
+  "allow_future_snapshot_imputation": false,
+  "allow_cross_release_imputation": false,
+  "fit_imputation_on_training_only": true,
+  "fit_scaling_on_training_only": true,
+  "include_natural_missingness_in_ssl_targets": false,
+  "include_padding_in_training_loss": false,
+  "validate_employee_day_coverage_before_zero_fill": true,
+  "employee_observation_validation_phase": 3,
+  "feature_mask_construction_phase": 6,
+  "supplementary_releases_cleared_for_training": false
+}

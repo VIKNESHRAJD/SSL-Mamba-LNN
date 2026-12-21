@@ -1,0 +1,12 @@
+{
+  "note": "Training versions are from Phase 24. Packaging environment differs. Not a complete dependency lock.",
+  "packaging_pandas": "2.2.3",
+  "packaging_python": "3.13.18",
+  "recorded_training_cuda": "13.0",
+  "recorded_training_device": "Tesla T4",
+  "recorded_training_versions": {
+    "ncps": "1.0.1",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu130"
+  }
+}

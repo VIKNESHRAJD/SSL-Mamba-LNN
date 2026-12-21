@@ -1,0 +1,1421 @@
+{
+  "covered_phases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "exact_notebook_phases": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "excluded": [],
+  "files": [
+    {
+      "kind": "generated",
+      "origin": "Generated Phase 26 documentation",
+      "packaged_sha256": "7941e75736c9a0a42538c073199a0cf565f2e640d47416af9b62ef33e8a3b4cd",
+      "path": ".gitignore",
+      "phases": [],
+      "registered": false,
+      "size": 169,
+      "source_sha256": null
+    },
+    {
+      "kind": "generated",
+      "origin": "Generated Phase 26 documentation",
+      "packaged_sha256": "dcf9d10553a65bee0bc35ed3d20c80590429c9103665564331e04443a2844caa",
+      "path": "README.md",
+      "phases": [],
+      "registered": false,
+      "size": 2355,
+      "source_sha256": null
+    },
+    {
+      "kind": "current_config",
+      "origin": "configs/class_imbalance_policy.json",
+      "packaged_sha256": "bc9d1bd6cc85bf5f9819f15bbddf214c95d01268b2076041e922406d9f749e30",
+      "path": "configs/class_imbalance_policy.json",
+      "phases": [],
+      "registered": false,
+      "size": 2633,
+      "source_sha256": "bc9d1bd6cc85bf5f9819f15bbddf214c95d01268b2076041e922406d9f749e30"
+    },
+    {
+      "kind": "current_config",
+      "origin": "configs/conversion_plan.json",
+      "packaged_sha256": "76b3802b8793b7be410388ce32bbd8b4fc0db66f7291526921cc4c37c49b31b9",
+      "path": "configs/conversion_plan.json",
+      "phases": [],
+      "registered": false,
+      "size": 23191,
+      "source_sha256": "76b3802b8793b7be410388ce32bbd8b4fc0db66f7291526921cc4c37c49b31b9"
+    },
+    {
+      "kind": "current_config",
+      "origin": "configs/dataset_policy.json",
+      "packaged_sha256": "2b4bdbd7948a300eb13341569b4cf1eb8a64f15c4b05d1149217badbcdcdc8cd",
+      "path": "configs/dataset_policy.json",
+      "phases": [],
+      "registered": false,
+      "size": 2436,
+      "source_sha256": "2b4bdbd7948a300eb13341569b4cf1eb8a64f15c4b05d1149217badbcdcdc8cd"
+    },
+    {
+      "kind": "current_config",
+      "origin": "configs/employee_identity_policy.json",
+      "packaged_sha256": "6a5e7a59ab14f1a82b5453e82d7043eba8036b8e9136cde3eb4f9b107dc5f36b",
+      "path": "configs/employee_identity_policy.json",
+      "phases": [],
+      "registered": false,
+      "size": 572,
+      "source_sha256": "6a5e7a59ab14f1a82b5453e82d7043eba8036b8e9136cde3eb4f9b107dc5f36b"
+    },
+    {
+      "kind": "current_config",
+      "origin": "configs/ldap_date_policy.json",
+      "packaged_sha256": "0c9de9d2cf65e7de2aa4c612d6f3550114248e0b07057dd1924c523d119d9eff",
+      "path": "configs/ldap_date_policy.json",
+      "phases": [],
+      "registered": false,
+      "size": 925,
+      "source_sha256": "0c9de9d2cf65e7de2aa4c612d6f3550114248e0b07057dd1924c523d119d9eff"
+    },
+    {
+      "kind": "current_config",
+      "origin": "configs/legacy_email_attribution_policy.json",
+      "packaged_sha256": "368712292b2594b846262b5fc777e703ffbe0206122408eae56a1de6bb9509b2",
+      "path": "configs/legacy_email_attribution_policy.json",
+      "phases": [],
+      "registered": false,
+      "size": 767,
+      "source_sha256": "368712292b2594b846262b5fc777e703ffbe0206122408eae56a1de6bb9509b2"
+    },
+    {
+      "kind": "current_config",
+      "origin": "configs/missing_modality_policy.json",
+      "packaged_sha256": "43cd14adc1d680f203d306d7a9b88c7f9eb7adde9bb8ecd5e87e67db78001e83",
+      "path": "configs/missing_modality_policy.json",
+      "phases": [],
+      "registered": false,
+      "size": 1125,
+      "source_sha256": "43cd14adc1d680f203d306d7a9b88c7f9eb7adde9bb8ecd5e87e67db78001e83"
+    },
+    {
+      "kind": "current_config",
+      "origin": "configs/multimodal_overlap_policy.json",
+      "packaged_sha256": "c3badf3f07400455e832b5ab2b9f3c70d7840a0552f5481686ddc4bdca90741c",
+      "path": "configs/multimodal_overlap_policy.json",
+      "phases": [],
+      "registered": false,
+      "size": 1159,
+      "source_sha256": "c3badf3f07400455e832b5ab2b9f3c70d7840a0552f5481686ddc4bdca90741c"
+    },
+    {
+      "kind": "current_config",
+      "origin": "configs/phase3_handover.json",
+      "packaged_sha256": "1de88865377445d6f4a708c50873fbe5862ecce8e729027cfc0b0600aa485dbf",
+      "path": "configs/phase3_handover.json",
+      "phases": [],
+      "registered": false,
+      "size": 2067,
+      "source_sha256": "1de88865377445d6f4a708c50873fbe5862ecce8e729027cfc0b0600aa485dbf"
+    },
+    {
+      "kind": "current_config",
+      "origin": "configs/phase3_target_policy.json",
+      "packaged_sha256": "94ca919a3b6fbafa91fffa2f88c727df980a4c3d7dd9a704d1600e7454a8ef37",
+      "path": "configs/phase3_target_policy.json",
+      "phases": [],
+      "registered": false,
+      "size": 1170,
+      "source_sha256": "94ca919a3b6fbafa91fffa2f88c727df980a4c3d7dd9a704d1600e7454a8ef37"
+    },
+    {
+      "kind": "current_config",
+      "origin": "configs/phase3_task_alignment_contract.json",
+      "packaged_sha256": "995b19a1227cdb7dc26aa1e427b35c1256a535d30d11f8e5a0f915ad503e070a",
+      "path": "configs/phase3_task_alignment_contract.json",
+      "phases": [],
+      "registered": false,
+      "size": 2034,
+      "source_sha256": "995b19a1227cdb7dc26aa1e427b35c1256a535d30d11f8e5a0f915ad503e070a"
+    },
+    {
+      "kind": "current_config",
+      "origin": "configs/release_family_policy.json",
+      "packaged_sha256": "1d0d412662e5ebeb31f7ec9d093ea732735ec75ee7d46790fc2ada38c898a664",
+      "path": "configs/release_family_policy.json",
+      "phases": [],
+      "registered": false,
+      "size": 1061,
+      "source_sha256": "1d0d412662e5ebeb31f7ec9d093ea732735ec75ee7d46790fc2ada38c898a664"
+    },
+    {
+      "kind": "current_config",
+      "origin": "configs/research_config.json",
+      "packaged_sha256": "fcce5b439c6514f5922d3ba21849857ca2217a663d6b81763a1f819e4a5e9740",
+      "path": "configs/research_config.json",
+      "phases": [],
+      "registered": false,
+      "size": 658,
+      "source_sha256": "fcce5b439c6514f5922d3ba21849857ca2217a663d6b81763a1f819e4a5e9740"
+    },
+    {
+      "kind": "current_config",
+      "origin": "configs/schema_config.json",
+      "packaged_sha256": "37fa9b6025ff82f9f40d3f69af95f75321a4cd60bf66d463be82b07f51f366d0",
+      "path": "configs/schema_config.json",
+      "phases": [],
+      "registered": false,
+      "size": 1116,
+      "source_sha256": "37fa9b6025ff82f9f40d3f69af95f75321a4cd60bf66d463be82b07f51f366d0"
+    },
+    {
+      "kind": "generated",
+      "origin": "Generated Phase 26 documentation",
+      "packaged_sha256": "948fb54fba48b0d1de6cf7014250a8a5fe62fb2d286c445bc17462c85c7b3188",
+      "path": "docs/GIT_REVIEW.md",
+      "phases": [],
+      "registered": false,
+      "size": 1135,
+      "source_sha256": null
+    },
+    {
+      "kind": "generated",
+      "origin": "Phase 24 protocol + current packaging environment",
+      "packaged_sha256": "a92b8fc95b9b3ec27f2a554fb3bfde9f23c999f6e685a4c47cc8e2b1a02ee12c",
+      "path": "docs/environment.json",
+      "phases": [],
+      "registered": false,
+      "size": 368,
+      "source_sha256": null
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/ablation_ap30.csv",
+      "packaged_sha256": "b4bacb510606a9a8e4afc605dbe61e0d482dd6d1d78b20ba67e861fb85b71d86",
+      "path": "evidence/ablation_ap30.csv",
+      "phases": [],
+      "registered": true,
+      "size": 988,
+      "source_sha256": "b4bacb510606a9a8e4afc605dbe61e0d482dd6d1d78b20ba67e861fb85b71d86"
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/calibration.csv",
+      "packaged_sha256": "88426f350c46c800e77998afacc230691eaa3fa765d994ef1efca642109417df",
+      "path": "evidence/calibration.csv",
+      "phases": [],
+      "registered": true,
+      "size": 759,
+      "source_sha256": "88426f350c46c800e77998afacc230691eaa3fa765d994ef1efca642109417df"
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/development_baselines.csv",
+      "packaged_sha256": "6b67144c430caab184693dc99657b8aa342e72d9d30a6e17bd6b13c45efda8e8",
+      "path": "evidence/development_baselines.csv",
+      "phases": [],
+      "registered": true,
+      "size": 749,
+      "source_sha256": "6b67144c430caab184693dc99657b8aa342e72d9d30a6e17bd6b13c45efda8e8"
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/external_annotation_support.csv",
+      "packaged_sha256": "8ffa6294b701de32d5e4145e796cac44bf1afee88e45d2493e37f44976ef8f5f",
+      "path": "evidence/external_annotation_support.csv",
+      "phases": [],
+      "registered": true,
+      "size": 202,
+      "source_sha256": "8ffa6294b701de32d5e4145e796cac44bf1afee88e45d2493e37f44976ef8f5f"
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/external_diagnostics.csv",
+      "packaged_sha256": "b6b1b5432283810c0c10c6c8958e1fb15083a2f089d88ea575f18e635c0dc7d1",
+      "path": "evidence/external_diagnostics.csv",
+      "phases": [],
+      "registered": true,
+      "size": 1185,
+      "source_sha256": "b6b1b5432283810c0c10c6c8958e1fb15083a2f089d88ea575f18e635c0dc7d1"
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/findings.md",
+      "packaged_sha256": "9987370b9467e1cb9c0cc172a1a1ee8864b0be06dbde4b4c6901fc03785d9c1b",
+      "path": "evidence/findings.md",
+      "phases": [],
+      "registered": true,
+      "size": 3188,
+      "source_sha256": "9987370b9467e1cb9c0cc172a1a1ee8864b0be06dbde4b4c6901fc03785d9c1b"
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/followup_18c.csv",
+      "packaged_sha256": "4e69a93a6f530c3ea899624ce61e66f17da2e32967512bbc7fbcccde1fd681ff",
+      "path": "evidence/followup_18c.csv",
+      "phases": [],
+      "registered": true,
+      "size": 2062,
+      "source_sha256": "4e69a93a6f530c3ea899624ce61e66f17da2e32967512bbc7fbcccde1fd681ff"
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/followup_21_24.csv",
+      "packaged_sha256": "1d265a1244ad3d7abb302ede6870f88846f28d2be0b0f37c095064cab4fa9b3c",
+      "path": "evidence/followup_21_24.csv",
+      "phases": [],
+      "registered": true,
+      "size": 1389,
+      "source_sha256": "1d265a1244ad3d7abb302ede6870f88846f28d2be0b0f37c095064cab4fa9b3c"
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/headline_metrics.csv",
+      "packaged_sha256": "c4a7a793251932c19570f90e526a74c092fe4c167e2c3b5b65f037e1cfab6c9e",
+      "path": "evidence/headline_metrics.csv",
+      "phases": [],
+      "registered": true,
+      "size": 2670,
+      "source_sha256": "c4a7a793251932c19570f90e526a74c092fe4c167e2c3b5b65f037e1cfab6c9e"
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/lead_time_phase23.csv",
+      "packaged_sha256": "e9c4164c28f15a45cf500f31e3bb6b522da7abd941b49abc314b4b4b4242db99",
+      "path": "evidence/lead_time_phase23.csv",
+      "phases": [],
+      "registered": true,
+      "size": 1728,
+      "source_sha256": "e9c4164c28f15a45cf500f31e3bb6b522da7abd941b49abc314b4b4b4242db99"
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/lead_time_phase24.csv",
+      "packaged_sha256": "ace3c1d564898d0e5cdf5dc48f898b79bee92e97f5ff5416689ec4f5d2d92e03",
+      "path": "evidence/lead_time_phase24.csv",
+      "phases": [],
+      "registered": true,
+      "size": 1124,
+      "source_sha256": "ace3c1d564898d0e5cdf5dc48f898b79bee92e97f5ff5416689ec4f5d2d92e03"
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/paired_ablations.csv",
+      "packaged_sha256": "afd60a4e67c4b025257b2aba1182ecb23ecacf8f0e006eafbde021d4b2d28167",
+      "path": "evidence/paired_ablations.csv",
+      "phases": [],
+      "registered": true,
+      "size": 1230,
+      "source_sha256": "afd60a4e67c4b025257b2aba1182ecb23ecacf8f0e006eafbde021d4b2d28167"
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/selected_metrics.csv",
+      "packaged_sha256": "5eb90f602a49ff012b37145fd6f79885e30900b88b5dca6d88f078e939eaa378",
+      "path": "evidence/selected_metrics.csv",
+      "phases": [],
+      "registered": true,
+      "size": 5874,
+      "source_sha256": "5eb90f602a49ff012b37145fd6f79885e30900b88b5dca6d88f078e939eaa378"
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/summary.json",
+      "packaged_sha256": "497152411eba0e2e88bac3e5ebd6da2ec04e543c47f5335d82da67ec6adb03f8",
+      "path": "evidence/summary.json",
+      "phases": [],
+      "registered": true,
+      "size": 3810,
+      "source_sha256": "497152411eba0e2e88bac3e5ebd6da2ec04e543c47f5335d82da67ec6adb03f8"
+    },
+    {
+      "kind": "aggregate_evidence",
+      "origin": "reports/phase25_v1/49baa8f6ea45c55c5f10/threshold_feasibility.csv",
+      "packaged_sha256": "686edafdbb3273850d4cda993c3e2298dfa31c5a29ae194536f74504daf583ce",
+      "path": "evidence/threshold_feasibility.csv",
+      "phases": [],
+      "registered": true,
+      "size": 2972,
+      "source_sha256": "686edafdbb3273850d4cda993c3e2298dfa31c5a29ae194536f74504daf583ce"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 10/HV_SSL_Phase_10.ipynb",
+      "packaged_sha256": "ee490248297d59a6f97ddd0b2878b47ad963084c6542daea602d9eacdb3ea2e2",
+      "path": "notebooks/HV_SSL_Phase_10-ee490248297d.ipynb",
+      "phases": [
+        10
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 38051,
+      "source_sha256": "94a8515727845199295c1a5fb04a4588e9fc46fd8036546bd8554560661edd28"
+    },
+    {
+      "executable": false,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/PHASE 1 & 2/V_SSL.ipynb",
+      "packaged_sha256": "0475ad900d6dca783c3970247114aad7b20c34fad2e40fe59c4b64a769b9176d",
+      "path": "notebooks/V_SSL-REDACTED-REVIEW-0475ad900d6d.ipynb",
+      "phases": [
+        1,
+        2
+      ],
+      "redacted_review": true,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 12
+      },
+      "registered": false,
+      "size": 1916235,
+      "source_sha256": "ba0041e3c4e07771cb860f01519e60b98f8f725b635925e63333c46e14e1c419"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 3/V_SSL_Phase_03.ipynb",
+      "packaged_sha256": "71a5e7d3d435abd04c3defaba998c6ea871a8e8529cd1bd9b4dfb9fcd54c3cc1",
+      "path": "notebooks/V_SSL_Phase_03-71a5e7d3d435.ipynb",
+      "phases": [
+        3
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 53594,
+      "source_sha256": "7251dee572850167711ccb92bceab0803f698632be9cc638d34dca7592afd303"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 3/V_SSL_Phase_03_65A_Hardening.ipynb",
+      "packaged_sha256": "cbbe6461e08795133a75d889ffc16b5a4d0a6581b09de60701a21923c23a9382",
+      "path": "notebooks/V_SSL_Phase_03_65A_Hardening-cbbe6461e087.ipynb",
+      "phases": [
+        3
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 33766,
+      "source_sha256": "b23378dd250f92d1f9cde944fe1850b7473bb8f0327b072c9c9656b4038464ed"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 3/V_SSL_Phase_03_65B_Release.ipynb",
+      "packaged_sha256": "fc06f7b9a2c7024d5d55c5f511b45764e288b2e1fb8de36ce9b0930d3ceae9d4",
+      "path": "notebooks/V_SSL_Phase_03_65B_Release-fc06f7b9a2c7.ipynb",
+      "phases": [
+        3
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 97995,
+      "source_sha256": "de025698ad9767793dab0b3e39a3b4315289b77f92ed83d094b83efecab5f014"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 4/V_SSL_Phase_04.ipynb",
+      "packaged_sha256": "070e7a8eb9cb9dada57dea7bef5ec05139fa0a4661a9288fe91e7c9bcb2e3506",
+      "path": "notebooks/V_SSL_Phase_04-070e7a8eb9cb.ipynb",
+      "phases": [
+        4
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 49992,
+      "source_sha256": "d2e1f23cabad3d6f6ccece866a88f8c7b3c4490399eebafa7567c739fcbc04dd"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 4/V_SSL_Phase_04_75A_Eligibility_Repair.ipynb",
+      "packaged_sha256": "129bed912d0c936e0fdcceb9b3d602e67c1964d72f1a4e6bdd8f9bbd1d3907bf",
+      "path": "notebooks/V_SSL_Phase_04_75A_Eligibility_Repair-129bed912d0c.ipynb",
+      "phases": [
+        4
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 44429,
+      "source_sha256": "5cae2b2e0f1efac29249f5cab54fd5bab1f028aa3413c228157b6ecc1bea30e2"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 4/V_SSL_Phase_04_75A_Hardening.ipynb",
+      "packaged_sha256": "dd62a84c84cfbe4b0a9171ce4c142f7be6f76b6a53054bf10c75d2271ff0a4f0",
+      "path": "notebooks/V_SSL_Phase_04_75A_Hardening-dd62a84c84cf.ipynb",
+      "phases": [
+        4
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 34828,
+      "source_sha256": "a6c2a93dfb7ba52df11d0a63182ea951530e37fb528c51daed73771e0d2398fa"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 4/V_SSL_Phase_04_75A_Hardening_Revised.ipynb",
+      "packaged_sha256": "0fe3bba4b53ac3a1af22c804e43c459c4024f486b03249632249e3bf2f70fde8",
+      "path": "notebooks/V_SSL_Phase_04_75A_Hardening_Revised-0fe3bba4b53a.ipynb",
+      "phases": [
+        4
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 34932,
+      "source_sha256": "b52f58cf574e49427a5863d5c232c57431341bca25fe1d5b29e27e82f9cb4866"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 5/V_SSL_Phase_05.ipynb",
+      "packaged_sha256": "1c13504207b252c00267896a278dfa5f8d77d2440c7173e421342a3570c204c2",
+      "path": "notebooks/V_SSL_Phase_05-1c13504207b2.ipynb",
+      "phases": [
+        5
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 39987,
+      "source_sha256": "8836e4385b48ae1bdfc55dd9cf35a4d8c216749a22dd063094e5bd87270b92f7"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 5/V_SSL_Phase_05_85A_Hardening.ipynb",
+      "packaged_sha256": "46cd2c97f199eb2edf55941665fe63a944780a7004254ebc3bd532743be1798c",
+      "path": "notebooks/V_SSL_Phase_05_85A_Hardening-46cd2c97f199.ipynb",
+      "phases": [
+        5
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 28878,
+      "source_sha256": "1351d55eb72b04d1d8245cf67f0d07dfd34d53b3ac3ff2168b054c49e047db44"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 6/V_SSL_Phase_06.ipynb",
+      "packaged_sha256": "3db71777fe79a107a550769ebd5ff226f03cf529c53ee29592b27589ed9a2f86",
+      "path": "notebooks/V_SSL_Phase_06-3db71777fe79.ipynb",
+      "phases": [
+        6
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 51225,
+      "source_sha256": "e454dae97fa02a41aeec9cf78fdefa0f4c2f36a89ed111b7e5e3b33d17e41566"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 7/V_SSL_Phase_07.ipynb",
+      "packaged_sha256": "543b0a3cb1ad45c8acb5ab3037c079593486f77e7d015c90a2615d54c6473218",
+      "path": "notebooks/V_SSL_Phase_07-543b0a3cb1ad.ipynb",
+      "phases": [
+        7
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 50331,
+      "source_sha256": "21967c96ab112f492e551b5dad03d87112e9e706013ed7a4ebb5e2f8019df72a"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 8/V_SSL_Phase_08.ipynb",
+      "packaged_sha256": "3b54e21d533a989aad41e385714916327e61e666905a855897f7b3e91242ca95",
+      "path": "notebooks/V_SSL_Phase_08-3b54e21d533a.ipynb",
+      "phases": [
+        8
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 54691,
+      "source_sha256": "1646d85615a31ecb9f80b2ef9c9a70122b3d86359aa46a7c45afe46e6fd5b68f"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 8/V_SSL_Phase_08_115A_Hardening.ipynb",
+      "packaged_sha256": "ce25fe890edcfe1401385be1a1f33662f55824ba4b3f49b5c8cf52f7a11ae815",
+      "path": "notebooks/V_SSL_Phase_08_115A_Hardening-ce25fe890edc.ipynb",
+      "phases": [
+        8
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 30141,
+      "source_sha256": "a6f812aa83f2fc2c0a824b1869640f45f24417606e623853f8e0a172a99b9103"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 9/V_SSL_Phase_09.ipynb",
+      "packaged_sha256": "83fc41738491ac61370dedc218336fab27950b32b28dfed307e109607a0157c7",
+      "path": "notebooks/V_SSL_Phase_09-83fc41738491.ipynb",
+      "phases": [
+        9
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 423261,
+      "source_sha256": "0e29c2e75c792c08bfab9bbbff3cb087781009e86e1c87790d52b25880ab70ff"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 10/V_SSL_Phase_10_T4.ipynb",
+      "packaged_sha256": "3d6c2834d5da74e7a414e4b9543838c6440b072fba661b3883514321cf2da67e",
+      "path": "notebooks/V_SSL_Phase_10_T4-3d6c2834d5da.ipynb",
+      "phases": [
+        10
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 45536,
+      "source_sha256": "ee1ae33908565b2ffc070ec3de1220302358464a8076e46e4ff26acd76c2415e"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 11/V_SSL_Phase_11.ipynb",
+      "packaged_sha256": "d923ea60bef8fe8a618828130be45e78bbfb2dbf828a21d087705fd7f0263b30",
+      "path": "notebooks/V_SSL_Phase_11-d923ea60bef8.ipynb",
+      "phases": [
+        11
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 29983,
+      "source_sha256": "3b5561365fef290893e97f1ed8f9c598b26decdfe72387816329596d13b4049b"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 12/V_SSL_Phase_12.ipynb",
+      "packaged_sha256": "438cb560ddd528ca3acd3d173940caf6436f208d5d027f811485e654787ea794",
+      "path": "notebooks/V_SSL_Phase_12-438cb560ddd5.ipynb",
+      "phases": [
+        12
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 39673,
+      "source_sha256": "7cda75a3bb48c921ae32203a78c5b405fa56aec4a8f9d747d3d01021344de5b1"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 13/V_SSL_Phase_13.ipynb",
+      "packaged_sha256": "f9282e4d9af7e9a7324fb08c984886c716503772ea725354a11b508e689cc3fc",
+      "path": "notebooks/V_SSL_Phase_13-f9282e4d9af7.ipynb",
+      "phases": [
+        13
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 50192,
+      "source_sha256": "e03d637954ca9fc2234e9fdbcfea2c6f4108f86abb6fe4a17db9b49898a53ffe"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 14/V_SSL_Phase_14.ipynb",
+      "packaged_sha256": "cc825a99e9fd6e866c7b98cf99748a506903c577d07196d35d3119ac4c766636",
+      "path": "notebooks/V_SSL_Phase_14-cc825a99e9fd.ipynb",
+      "phases": [
+        14
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 67034,
+      "source_sha256": "eea460884ee4a17bbab42a957cddde2382e243407654484f4e20b73ba8cdfe0d"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 15/V_SSL_Phase_15.ipynb",
+      "packaged_sha256": "1703630cb3f9e16ada5e94f6fdfce3b416f25a5627b4ad26b5f7cb6e9cf382ef",
+      "path": "notebooks/V_SSL_Phase_15-1703630cb3f9.ipynb",
+      "phases": [
+        15
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 75301,
+      "source_sha256": "b95e4bf2355d2a1f31b6380f43e922bbf3ceb62457a37622927a0243f5770a13"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 16/V_SSL_Phase_16.ipynb",
+      "packaged_sha256": "c877c674eabc239cd2786606f15ebe14742dadc263fababb5ec175e3a9496442",
+      "path": "notebooks/V_SSL_Phase_16-c877c674eabc.ipynb",
+      "phases": [
+        16
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 88553,
+      "source_sha256": "657366c63fdad991bb3a2ab466a2760d6575eb33269d782f06ad3e14f0248fec"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 17/V_SSL_Phase_17.ipynb",
+      "packaged_sha256": "b333304da59309d73996e5252a0a88016c812061d849a794f32e16840dcdb1e9",
+      "path": "notebooks/V_SSL_Phase_17-b333304da593.ipynb",
+      "phases": [
+        17
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 79595,
+      "source_sha256": "1dc70f54b09c4be638bfdcd0b7d75509140cfbfc2e53eb4b634aead67da3b145"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 17/V_SSL_Phase_17_205A_Hardening.ipynb",
+      "packaged_sha256": "017aefb197cd3e418a7fb77f2b1de0579f287452140cf49ac327dd3d55a0ad96",
+      "path": "notebooks/V_SSL_Phase_17_205A_Hardening-017aefb197cd.ipynb",
+      "phases": [
+        17
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 13300,
+      "source_sha256": "b4c1af51749d4cfe0f37ef3909e427bc900a57ca0b59a350a8b50ad229e28a7f"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 18/V_SSL_Phase_18.ipynb",
+      "packaged_sha256": "87c53242282fcaeff595d6704f019193a563209a4685886cebc76533cc00f991",
+      "path": "notebooks/V_SSL_Phase_18-87c53242282f.ipynb",
+      "phases": [
+        18
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 80943,
+      "source_sha256": "f13986a96498bb61789d21b43faa69fd1985092fa93872c4191c05e58bedacdd"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 18/V_SSL_Phase_18_215A_Hardening.ipynb",
+      "packaged_sha256": "a2a18e519373c9268b393d715857bdd4206e87473c57052afbfca1d044867640",
+      "path": "notebooks/V_SSL_Phase_18_215A_Hardening-a2a18e519373.ipynb",
+      "phases": [
+        18
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 19454,
+      "source_sha256": "01cc8aeb05ab8ddabccc181bdbc084df152cd4b28543cec9fa0bfb909798398a"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 18/V_SSL_Phase_18_215B_Threshold_Finalisation.ipynb",
+      "packaged_sha256": "9e43612086e34b2d577388e51d90e6aad04e91b9c312cff8499cb9583800763c",
+      "path": "notebooks/V_SSL_Phase_18_215B_Threshold_Finalisation-9e43612086e3.ipynb",
+      "phases": [
+        18
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 22340,
+      "source_sha256": "c510b6371718c9293717e079212fb671371010cd9c5d1314752cf0b1ed9e34d1"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 18/V_SSL_Phase_18_215C_Model_Improvement.ipynb",
+      "packaged_sha256": "4086ffcaa79599a823cf11123295db6645b529a76e147267baabc1235d13d1b3",
+      "path": "notebooks/V_SSL_Phase_18_215C_Model_Improvement-4086ffcaa795.ipynb",
+      "phases": [
+        18
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 67457,
+      "source_sha256": "4ac7523ad89ebd7a88c17578be5d7eba81547fec7a6ec883d58a7c097c7e7887"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 18/V_SSL_Phase_18_215D_Release_Diagnostics.ipynb",
+      "packaged_sha256": "c3b74e1205de27e1be8ff87851db10d4dbbc70c9274ece75d11cdb57050bdd65",
+      "path": "notebooks/V_SSL_Phase_18_215D_Release_Diagnostics-c3b74e1205de.ipynb",
+      "phases": [
+        18
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 64356,
+      "source_sha256": "2a8e6ca268d533dbc8aae0cfe0a82b570a29697b5798864c7b66b6d620bd1a75"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 18/V_SSL_Phase_18_215E_Feature_Robustness.ipynb",
+      "packaged_sha256": "5d380bee9b8eea7eb7f794f5226ee4742480ece49483cce0599659c98d72d612",
+      "path": "notebooks/V_SSL_Phase_18_215E_Feature_Robustness-5d380bee9b8e.ipynb",
+      "phases": [
+        18
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 70541,
+      "source_sha256": "02aa0cee694d39be1a5b9275e4146de6cf897792497f40478f596b89f99b5c8b"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 19/V_SSL_Phase_19.ipynb",
+      "packaged_sha256": "0a68e39429212709248076635d3eb9e3677be71e53793b0f9bd1a5d4bef471ca",
+      "path": "notebooks/V_SSL_Phase_19-0a68e3942921.ipynb",
+      "phases": [
+        19
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 24337,
+      "source_sha256": "90342aff7cc6e16cbc6f91b02f709303c8593838c6f02395490250bf3743598a"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 20/V_SSL_Phase_20.ipynb",
+      "packaged_sha256": "7965814a5ed8ccf97dfab91cefbd05eef85174192f513e0b7c182c10e496fabf",
+      "path": "notebooks/V_SSL_Phase_20-7965814a5ed8.ipynb",
+      "phases": [
+        20
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 11273,
+      "source_sha256": "fdd599aa88d2e3369810eacd74455f9890c9b8fa59ecdc67096e837e3a592905"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 20/V_SSL_Phase_20_230A_Internal_Test.ipynb",
+      "packaged_sha256": "caae0e12e556ac171ade8fa4a7fbc5d61a7e5a4c2004a9b730fc8d8941101287",
+      "path": "notebooks/V_SSL_Phase_20_230A_Internal_Test-caae0e12e556.ipynb",
+      "phases": [
+        20
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 46502,
+      "source_sha256": "fd3667cce1db689573712ebb3aa9135f959222f09716b078fc7760e42b81d7b6"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 20/V_SSL_Phase_20_230B_External_Test.ipynb",
+      "packaged_sha256": "c868bfcb74f4bf606ee786c9ba70e2813c0d7cb29027a120f1760a915fe48e6f",
+      "path": "notebooks/V_SSL_Phase_20_230B_External_Test-c868bfcb74f4.ipynb",
+      "phases": [
+        20
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 53068,
+      "source_sha256": "9f67dc2f45c78b489bbd54f97db5b0fed1190f8e69141fece159cf328da2db3d"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 20/V_SSL_Phase_20_230C_External_Diagnostics.ipynb",
+      "packaged_sha256": "4fb98cf8e6f32f35b47cccdd6daf517dd253e970e0573077f0c2cad1d0c813da",
+      "path": "notebooks/V_SSL_Phase_20_230C_External_Diagnostics-4fb98cf8e6f3.ipynb",
+      "phases": [
+        20
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 27885,
+      "source_sha256": "5acbbc52425676b8784e663f1269ce68d4ca2b1f3a9ac41c0c9e7838b30c0578"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 20/V_SSL_Phase_20_230D_Ground_Truth_Audit.ipynb",
+      "packaged_sha256": "c06a164c676828abd617dd94ddd656e5b3a9f6b3e4cc7d37ef7f97c5addf1eba",
+      "path": "notebooks/V_SSL_Phase_20_230D_Ground_Truth_Audit-c06a164c6768.ipynb",
+      "phases": [
+        20
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 20923,
+      "source_sha256": "44afe12f17026daa6f57c8020a06c7f2a1bcedd148b7008cf5c48207ea0a68b0"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 20/V_SSL_Phase_20_230E_Scenario_Adjudication.ipynb",
+      "packaged_sha256": "d565c5f5367a8ea997fed80546f36850f8d6ca78807d058ff1a8e92effba1738",
+      "path": "notebooks/V_SSL_Phase_20_230E_Scenario_Adjudication-d565c5f5367a.ipynb",
+      "phases": [
+        20
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 27325,
+      "source_sha256": "8d37bf9f13100b5084e0e88f8fcd99c541e86402ee8ed738cb6d3c4e49218998"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 21/V_SSL_Phase_21.ipynb",
+      "packaged_sha256": "b49ec9ce9422df365befcc5f2b55cb6f53f5f1ff9f3b77ca5d5a48d78353d71c",
+      "path": "notebooks/V_SSL_Phase_21-b49ec9ce9422.ipynb",
+      "phases": [
+        21
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 18427,
+      "source_sha256": "40879672ae87e6a824a570a66e7dd1ecb95ac863022ff3ce8cae8c38de05f270"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 22/V_SSL_Phase_22.ipynb",
+      "packaged_sha256": "9a8970d21b6ddb206238689d364c7e65f95460b548697c4dbb70af02a193e46b",
+      "path": "notebooks/V_SSL_Phase_22-9a8970d21b6d.ipynb",
+      "phases": [
+        22
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 68575,
+      "source_sha256": "3b13bfb9185bb15e84dbdd85f684c2b08f7c03e0e2b4395d90781a731ffbd467"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 23/V_SSL_Phase_23.ipynb",
+      "packaged_sha256": "7de0c5baf67960c65eff8bed9995f407a01959a8e6551f4e9ad560673106e953",
+      "path": "notebooks/V_SSL_Phase_23-7de0c5baf679.ipynb",
+      "phases": [
+        23
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 23842,
+      "source_sha256": "ab3d60d6a9a2d54f3a078435de8312a2bb7b55cd87b84154d53c7db31281af12"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 24/V_SSL_Phase_24.ipynb",
+      "packaged_sha256": "56d4ac86f50fd9289a48d8d39d9465d2e77966b16286da023b806147e4bfa44d",
+      "path": "notebooks/V_SSL_Phase_24-56d4ac86f50f.ipynb",
+      "phases": [
+        24
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 79909,
+      "source_sha256": "3457442fc9625c27422ebd83fd18b3ccd0d4ac6a4518e72a062d0841f3c42a2c"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 25/V_SSL_Phase_25.ipynb",
+      "packaged_sha256": "f4109ecc8d77c415393292c642cea1365ad4c533806e47dd1891878b6d2b7c6f",
+      "path": "notebooks/V_SSL_Phase_25-f4109ecc8d77.ipynb",
+      "phases": [
+        25
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 31350,
+      "source_sha256": "da68ecab38b6db3ff87e7d69412dd3681df89608bc8adc7a85dd76fd9cc38e82"
+    },
+    {
+      "executable": true,
+      "kind": "notebook",
+      "origin": "NOTEBOOK_ROOT_1/SSL/Phase 26/V_SSL_Phase_26.ipynb",
+      "packaged_sha256": "2c36578be7e8bf5c383610eac327537e45ee84905a3f855a46829cfb0203f9cc",
+      "path": "notebooks/V_SSL_Phase_26-2c36578be7e8.ipynb",
+      "phases": [
+        26
+      ],
+      "redacted_review": false,
+      "redaction_counts": {
+        "email-address": 0,
+        "possible-CERT-user": 0
+      },
+      "registered": false,
+      "size": 31357,
+      "source_sha256": "d9cc114d9df0eddce51890c26a9663ed6bf58044642385804c8a0728f660452a"
+    },
+    {
+      "kind": "registered_source",
+      "origin": "data/phase18_v1/e17ccc23498d9bcc2833/phase18_decision.py",
+      "packaged_sha256": "01aea3158ea23fed7bc2d7a2b3e0923e39d4019d9193ffed48aaeaa47f51d20a",
+      "path": "sources/registered/01aea3158ea2-phase18_decision.py",
+      "phases": [],
+      "registered": true,
+      "size": 2911,
+      "source_sha256": "01aea3158ea23fed7bc2d7a2b3e0923e39d4019d9193ffed48aaeaa47f51d20a"
+    },
+    {
+      "kind": "registered_source",
+      "origin": "data/phase13_v1/3233ec2d3589ff2583c7/phase13_fusion.py",
+      "packaged_sha256": "2616601e8e47ff3ee4191156c3463030890ec0d8d763181d9fd4979a75224a05",
+      "path": "sources/registered/2616601e8e47-phase13_fusion.py",
+      "phases": [],
+      "registered": true,
+      "size": 2582,
+      "source_sha256": "2616601e8e47ff3ee4191156c3463030890ec0d8d763181d9fd4979a75224a05"
+    },
+    {
+      "kind": "registered_source",
+      "origin": "data/phase15_v1/9a4db07dc51d5d917bc3/phase15_training.py",
+      "packaged_sha256": "5049162a13c8d139b10bf07103133d8e63c442b974b893ccb66369dd19859b7f",
+      "path": "sources/registered/5049162a13c8-phase15_training.py",
+      "phases": [],
+      "registered": true,
+      "size": 2464,
+      "source_sha256": "5049162a13c8d139b10bf07103133d8e63c442b974b893ccb66369dd19859b7f"
+    },
+    {
+      "kind": "registered_source",
+      "origin": "data/phase10_v1/6dff8050ff8067eed836/phase10_encoders.py",
+      "packaged_sha256": "75d5b80b0040c76a53a5d11a2d3659692507f3adf3ea47f3cfc1334f62a9be70",
+      "path": "sources/registered/75d5b80b0040-phase10_encoders.py",
+      "phases": [],
+      "registered": true,
+      "size": 4168,
+      "source_sha256": "75d5b80b0040c76a53a5d11a2d3659692507f3adf3ea47f3cfc1334f62a9be70"
+    },
+    {
+      "kind": "registered_source",
+      "origin": "data/phase16_v1/16ce33178ddb3dd04518/phase16_training.py",
+      "packaged_sha256": "7f26ba7efc90bcfde750b742cb631cd04c7ff55dd32bcf43c114cd01dce99ad7",
+      "path": "sources/registered/7f26ba7efc90-phase16_training.py",
+      "phases": [],
+      "registered": true,
+      "size": 2500,
+      "source_sha256": "7f26ba7efc90bcfde750b742cb631cd04c7ff55dd32bcf43c114cd01dce99ad7"
+    },
+    {
+      "kind": "registered_source",
+      "origin": "data/phase11_v1/15c9426856bb875a9717/phase11_daily.py",
+      "packaged_sha256": "7f7427dd943c8e07c50b8d9b92022379ac0ba6133a481d9622d0d1a657e06116",
+      "path": "sources/registered/7f7427dd943c-phase11_daily.py",
+      "phases": [],
+      "registered": true,
+      "size": 629,
+      "source_sha256": "7f7427dd943c8e07c50b8d9b92022379ac0ba6133a481d9622d0d1a657e06116"
+    },
+    {
+      "kind": "registered_source",
+      "origin": "data/phase6_v1/97b416dfab50bc3352b4/phase6_feature_core.py",
+      "packaged_sha256": "869753038c82ef1021dd36ee98c31c2b0cd6dfb8711cae91c913faf3f0c7656d",
+      "path": "sources/registered/869753038c82-phase6_feature_core.py",
+      "phases": [],
+      "registered": true,
+      "size": 6451,
+      "source_sha256": "869753038c82ef1021dd36ee98c31c2b0cd6dfb8711cae91c913faf3f0c7656d"
+    },
+    {
+      "kind": "registered_source",
+      "origin": "data/phase9_v1/ee50f2f358936810e0d8/phase9_models.py",
+      "packaged_sha256": "91430efa1da4a850401e393a2e48d5403630725e6fbb30a8e044b3f59b8f8e9f",
+      "path": "sources/registered/91430efa1da4-phase9_models.py",
+      "phases": [],
+      "registered": true,
+      "size": 2416,
+      "source_sha256": "91430efa1da4a850401e393a2e48d5403630725e6fbb30a8e044b3f59b8f8e9f"
+    },
+    {
+      "kind": "registered_source",
+      "origin": "data/phase14_v1/341e43da0f02ddd0d1d1/phase14_heads.py",
+      "packaged_sha256": "c0b19f03d399d89817cbe361b6bd4b3454f046d9d8cd78b0437bfce10009c878",
+      "path": "sources/registered/c0b19f03d399-phase14_heads.py",
+      "phases": [],
+      "registered": true,
+      "size": 4806,
+      "source_sha256": "c0b19f03d399d89817cbe361b6bd4b3454f046d9d8cd78b0437bfce10009c878"
+    },
+    {
+      "kind": "registered_source",
+      "origin": "data/phase17_v1/956efaf727a352df795e/phase17_calibration.py",
+      "packaged_sha256": "d5f1ade270a0b7208e35cf20f3f2f2c6226d8e74c81d56b6c8ce9283f1a4ab44",
+      "path": "sources/registered/d5f1ade270a0-phase17_calibration.py",
+      "phases": [],
+      "registered": true,
+      "size": 1354,
+      "source_sha256": "d5f1ade270a0b7208e35cf20f3f2f2c6226d8e74c81d56b6c8ce9283f1a4ab44"
+    },
+    {
+      "kind": "registered_source",
+      "origin": "src/phase6_train_feature_reader.py",
+      "packaged_sha256": "d60c0df9bc414176b328988e033ba18b066808ab00fe64a1442f624cacdbaba7",
+      "path": "sources/registered/d60c0df9bc41-phase6_train_feature_reader.py",
+      "phases": [],
+      "registered": true,
+      "size": 2353,
+      "source_sha256": "d60c0df9bc414176b328988e033ba18b066808ab00fe64a1442f624cacdbaba7"
+    },
+    {
+      "kind": "registered_source",
+      "origin": "data/phase12_v1/8037e5cb31e0e0442816/phase12_session.py",
+      "packaged_sha256": "f2a60d634dc9e19dede793e116a58596a61d4b9e23c4f98a30598970ae8c9055",
+      "path": "sources/registered/f2a60d634dc9-phase12_session.py",
+      "phases": [],
+      "registered": true,
+      "size": 1298,
+      "source_sha256": "f2a60d634dc9e19dede793e116a58596a61d4b9e23c4f98a30598970ae8c9055"
+    },
+    {
+      "kind": "current_source",
+      "origin": "src/cert_behavior_audit.py",
+      "packaged_sha256": "6dd11a8bc889185704178ade6e89569fbbe7198923ac9155f79dc112581404e0",
+      "path": "src/cert_behavior_audit.py",
+      "phases": [],
+      "registered": false,
+      "size": 12284,
+      "source_sha256": "6dd11a8bc889185704178ade6e89569fbbe7198923ac9155f79dc112581404e0"
+    },
+    {
+      "kind": "current_source",
+      "origin": "src/cert_ldap_extract.py",
+      "packaged_sha256": "ffbf0247bd32d1da9ff30059c20cdddbbdc4c7a1184b99d5336e9ac364e1a2b1",
+      "path": "src/cert_ldap_extract.py",
+      "phases": [],
+      "registered": false,
+      "size": 10443,
+      "source_sha256": "ffbf0247bd32d1da9ff30059c20cdddbbdc4c7a1184b99d5336e9ac364e1a2b1"
+    },
+    {
+      "kind": "current_source",
+      "origin": "src/cert_legacy_email_attribution.py",
+      "packaged_sha256": "65b658822439a2ff70e22bd34e67d91ad6d0496e90389d45b5374f23ec3d1a8b",
+      "path": "src/cert_legacy_email_attribution.py",
+      "phases": [],
+      "registered": false,
+      "size": 12332,
+      "source_sha256": "65b658822439a2ff70e22bd34e67d91ad6d0496e90389d45b5374f23ec3d1a8b"
+    },
+    {
+      "kind": "current_source",
+      "origin": "src/cert_multimodal_overlap.py",
+      "packaged_sha256": "699c09eb881275a131b12d41df4a522fdfa468d7108c67aa045ae3cbb8839913",
+      "path": "src/cert_multimodal_overlap.py",
+      "phases": [],
+      "registered": false,
+      "size": 19408,
+      "source_sha256": "699c09eb881275a131b12d41df4a522fdfa468d7108c67aa045ae3cbb8839913"
+    },
+    {
+      "kind": "current_source",
+      "origin": "src/cert_parquet_convert.py",
+      "packaged_sha256": "cbe718970d42afb9bd2bec2f2d3a39475e3e0b021bf677377be010fba3de83e4",
+      "path": "src/cert_parquet_convert.py",
+      "phases": [],
+      "registered": false,
+      "size": 16143,
+      "source_sha256": "cbe718970d42afb9bd2bec2f2d3a39475e3e0b021bf677377be010fba3de83e4"
+    },
+    {
+      "kind": "current_source",
+      "origin": "src/cert_release_audit.py",
+      "packaged_sha256": "466a442679f69971286fe77556465a238be4face8b9352f24e3525576fb6db29",
+      "path": "src/cert_release_audit.py",
+      "phases": [],
+      "registered": false,
+      "size": 8576,
+      "source_sha256": "466a442679f69971286fe77556465a238be4face8b9352f24e3525576fb6db29"
+    },
+    {
+      "kind": "current_source",
+      "origin": "src/phase4_train_reader.py",
+      "packaged_sha256": "1a7c6be9eb1d018fb89e88a6d557b77f8a80d9f051faeb9a173ccc6f5bb7b524",
+      "path": "src/phase4_train_reader.py",
+      "phases": [],
+      "registered": false,
+      "size": 3870,
+      "source_sha256": "1a7c6be9eb1d018fb89e88a6d557b77f8a80d9f051faeb9a173ccc6f5bb7b524"
+    },
+    {
+      "kind": "current_source",
+      "origin": "src/phase6_train_feature_reader.py",
+      "packaged_sha256": "d60c0df9bc414176b328988e033ba18b066808ab00fe64a1442f624cacdbaba7",
+      "path": "src/phase6_train_feature_reader.py",
+      "phases": [],
+      "registered": false,
+      "size": 2353,
+      "source_sha256": "d60c0df9bc414176b328988e033ba18b066808ab00fe64a1442f624cacdbaba7"
+    },
+    {
+      "kind": "current_source",
+      "origin": "src/phase7_feature_adapter.py",
+      "packaged_sha256": "642d30ea4e9dd885709b5cfb37c6aa237e79f0e7fed737173eb74b6b35d98c79",
+      "path": "src/phase7_feature_adapter.py",
+      "phases": [],
+      "registered": false,
+      "size": 1501,
+      "source_sha256": "642d30ea4e9dd885709b5cfb37c6aa237e79f0e7fed737173eb74b6b35d98c79"
+    },
+    {
+      "kind": "generated",
+      "origin": "Generated Phase 26 documentation",
+      "packaged_sha256": "7859d718b4dd8f747a4d0220bd42cecfbc1514b86c1f9fc9331e16c2d9cd51ea",
+      "path": "verify_snapshot.py",
+      "phases": [],
+      "registered": false,
+      "size": 1717,
+      "source_sha256": null
+    }
+  ],
+  "implementation": "dc8ed9fdec4cd7af10ef297fdf026850b79dffbead47e2cf7a66f678429aaa53",
+  "independently_reproduced": false,
+  "manual_review_required": true,
+  "missing_phases": [],
+  "notebook_outputs_removed": true,
+  "parent_run": "18439a758235c019df55",
+  "parent_zip_sha256": "a333df84d7fb48092c54920c9972e5672f25c0e7b439c9018c6876d47424e1e0",
+  "per_identity_predictions_included": false,
+  "phase25_run": "49baa8f6ea45c55c5f10",
+  "publication_approved": false,
+  "raw_data_included": false,
+  "redacted_only_phases": [
+    1,
+    2
+  ],
+  "review_status": "PRIVATE_REVIEW_READY",
+  "selected_model_sha256": "01033d6968ac3fa13f82ec5ab6c0c9d649dabb762ba2536af59e9e0d3c73f4c2",
+  "version": "26A.1",
+  "weights_included": false
+}

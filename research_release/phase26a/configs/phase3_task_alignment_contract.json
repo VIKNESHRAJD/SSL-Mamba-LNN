@@ -1,0 +1,36 @@
+{
+  "version": "phase3-alignment-v1",
+  "timestamp_basis": "source-local naive; timezone unverified",
+  "prediction_cutoff": "t at midnight",
+  "feature_interval": "[t-30 days,t) for daily features; sessions strictly before t",
+  "auxiliary_join_key": [
+    "release",
+    "employee_key",
+    "cutoff"
+  ],
+  "auxiliary_day_to_cutoff": "cutoff=day+1 calendar day",
+  "auxiliary_label_meaning": "classification of the last completed day, not future day; output at t",
+  "missing_auxiliary_row": "label=-1, mask=0; do not interpret absent row as zero",
+  "survival_label_interval": "(t,t+h days]",
+  "survival_mask": "zero on and after first supported onset; no survival loss for auxiliary-only samples",
+  "auxiliary_only_post_onset_allowed": "only in explicitly separated auxiliary experiment, same employee partition and causal features; not required for joint primary cohort",
+  "joint_default": "left join auxiliary labels onto valid survival landmarks; separate masks; audit coverage in Phase 6",
+  "auxiliary_positive_coverage_warning": "Most or all strict positives occur on/after onset; default joint cohort may have zero auxiliary positives. Audit before model training. If zero, use separately masked auxiliary-only training stream within training employees or disable auxiliary loss for primary experiment; compare ablations.",
+  "retrospective_cohort_only": [
+    "whole-history gap exclusion",
+    "answer-key uncertainty exclusions",
+    "observation end and future outcomes"
+  ],
+  "operational_feature_prohibition": [
+    "annotation status",
+    "onset time",
+    "risk end",
+    "future activity",
+    "whole-history eligibility",
+    "labels",
+    "partition identifiers"
+  ],
+  "partition_rule": "All rows and tasks for the same employee or linked leakage group must use one partition. Purge horizon crossing boundaries; no fitting on holdout.",
+  "external_release": "r6.2 descriptive external test; do not use its performance for selection, calibration or threshold fitting",
+  "final_training_approved": false
+}

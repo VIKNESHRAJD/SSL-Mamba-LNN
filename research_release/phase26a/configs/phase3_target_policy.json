@@ -1,0 +1,28 @@
+{
+  "version": "phase3-targets-v1",
+  "primary_releases": [
+    "r4.2",
+    "r5.2",
+    "r6.2"
+  ],
+  "horizons_days": [
+    1,
+    7,
+    30
+  ],
+  "lookback_days": 30,
+  "timestamp_basis": "source-local naive; timezone unverified",
+  "cutoff": "midnight; past features strictly before cutoff",
+  "interval": "(cutoff, cutoff + h days]",
+  "observation": "first/last mapped event clipped to intersection of source timestamp envelopes; proxy only",
+  "max_active_day_gap": 30,
+  "long_gap_action": "exclude employee from primary survival and auxiliary targets; report sensitivity counts",
+  "onset": "earliest strict reconciled event, all employee incidents eligible, no earlier or unknown annotation, no foreign-account ambiguity",
+  "uncertain_onset": "exclude employee from survival; never relabel negative",
+  "auxiliary": "observed complete days; strict own-account event positive; no annotation anywhere for negative proxy; other days unknown",
+  "unknown_label": -1,
+  "horizon_negative": "full horizon observed under proxy and no supported onset in horizon",
+  "post_onset_survival": false,
+  "final_training_approval": false,
+  "no_partition_or_fitting": true
+}

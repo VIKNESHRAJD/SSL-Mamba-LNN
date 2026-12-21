@@ -1,0 +1,85 @@
+{
+    "project": "SSL-Mamba-LNN",
+    "version": "0.1.0",
+    "status": "PROVISIONAL",
+    "primary_experiment": {
+        "development_releases": [
+            "r4.2",
+            "r5.2"
+        ],
+        "external_test_release": "r6.2",
+        "proposed_split": {
+            "train": 0.7,
+            "validation": 0.15,
+            "internal_test": 0.15
+        },
+        "employee_disjoint": true,
+        "chronological_constraints": true
+    },
+    "cross_release_experiment": {
+        "train": "r4.2",
+        "validation": "r5.2",
+        "test": "r6.2"
+    },
+    "additional_experiments": {
+        "robustness": [
+            "r4.1",
+            "r5.1"
+        ],
+        "incomplete_annotations": [
+            "r6.1"
+        ],
+        "legacy_schema": [
+            "r1",
+            "r2",
+            "r3.1",
+            "r3.2"
+        ]
+    },
+    "feature_policy": {
+        "activity_modalities": [
+            "logon",
+            "device",
+            "file",
+            "http",
+            "email"
+        ],
+        "psychometric_primary_model": false,
+        "raw_user_id_as_feature": false,
+        "raw_event_id_as_feature": false,
+        "raw_pc_id_as_feature": false,
+        "missing_modality_masks": true
+    },
+    "survival_policy": {
+        "forecast_horizons_days": [
+            1,
+            3,
+            7
+        ],
+        "history_window_days": 30,
+        "target": "first_verified_annotated_event",
+        "require_valid_observation_period": true,
+        "require_censoring_validation": true,
+        "exclude_unresolved_onsets": true
+    },
+    "leakage_policy": {
+        "ssl_training_partitions_only": true,
+        "preprocessing_fit_training_only": true,
+        "calibration_validation_only": true,
+        "external_test_model_tuning": false,
+        "past_only_features": true,
+        "exact_overlap_registry_required": true,
+        "coarse_matches_automatic_exclusion": false,
+        "duplicate_exclusion_sensitivity_test": true,
+        "multimodal_duplicate_audit_pending": true
+    },
+    "unresolved_limitations": [
+        "Legacy schema adapters required",
+        "Missing r6.1 scenario 4 annotation file",
+        "24 unresolved event annotations",
+        "12 incidents require onset review",
+        "Limited external survival positive cases",
+        "Shared synthetic generator influence",
+        "Complete observation and censoring audit pending"
+    ]
+}

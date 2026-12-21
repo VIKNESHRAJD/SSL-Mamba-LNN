@@ -1,0 +1,36 @@
+{
+  "version": "54G-overlap-v1",
+  "primary_releases": [
+    "r4.2",
+    "r5.2",
+    "r6.2"
+  ],
+  "new_modalities": [
+    "device",
+    "file",
+    "email",
+    "http"
+  ],
+  "reuse_existing_logon_audit": true,
+  "fingerprint_policy": {
+    "window_days": 7,
+    "min_active_days": 4,
+    "min_events": 20,
+    "min_active_modalities": 2,
+    "sample_modulus": 256,
+    "window_anchor": "observed account-day; end within last observed activity day",
+    "coarse": "relative day and four modality counts",
+    "fine": "coarse plus first and last second of day per modality",
+    "sample": "hash(event_id) modulo 256 equals zero; same DuckDB version",
+    "missing_day": "no recorded events; not proven observation coverage"
+  },
+  "employee_ids_in_fingerprint": false,
+  "absolute_dates_in_fingerprint": false,
+  "ground_truth_labels_used": false,
+  "payload_content_compared": false,
+  "complete_event_id_comparison": false,
+  "automatic_employee_exclusion": false,
+  "supplementary_releases_cleared": false,
+  "release_family_isolation_required": true,
+  "interpretation": "Behavioural similarity screening; not proof of duplication or absence of leakage"
+}

@@ -66,6 +66,3 @@ and evaluated.
 Raw CERT datasets and detailed ground-truth records
 are not redistributed through this repository.
 
-## Phase 10 update
-
-See [Phase 10 handover](docs/PHASE10_HANDOVER.md) for verified SSL results and the next milestone.
